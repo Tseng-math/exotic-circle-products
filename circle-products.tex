@@ -1,0 +1,1107 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,hcentering,textwidth=6.24in,textheight=9.04in,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\definecolor{ink}{RGB}{20,59,91}
+\usepackage[unicode,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Exotic smooth structures on products of three-manifolds with the circle},
+  pdfauthor={Tseng},pdfsubject={Geometric topology}}
+\usepackage{bookmark}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Sph}{\mathcal S}
+\newcommand{\Rel}{\mathcal R}
+\newcommand{\diff}{\cong_{+}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\oaurl}{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\title[Exotic smooth structures on circle products]{Exotic smooth structures on products\\
+of three-manifolds with the circle}
+\author{Tseng}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $N$ be a closed connected oriented three-manifold. We prove that there
+is an integer $r_N>0$ such that $r_N([A]-[B])=0$ in the Grothendieck group
+of oriented smooth homotopy four-spheres whenever an
+orientation-preserving diffeomorphism identifies $(N\times S^1)\# A$ with
+$(N\times S^1)\# B$. One can take $r_N=1$ if $N$ embeds smoothly in $S^4$.
+The proof compares two cuts of an infinite cyclic cover. Combining this
+bound with OpenAI's polynomial monopole degree and nonvanishing theorems,
+we obtain a single homotopy four-sphere $E$ for which the manifolds
+$(N\times S^1)\# nE$, $n\geq0$, are pairwise nondiffeomorphic for every
+$N$, even after forgetting orientation. A smooth $d$-sheeted covering
+$\T^4\# nE\to\T^4\# mE$ exists precisely when $n=dm$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Does every product of a closed oriented three-manifold with a circle admit
+an exotic smooth structure? Problem~4.4, recorded by Baykur in the
+\emph{K3} problem list \cite{K3}, asks this question and its analogue for
+products of two closed surfaces. Write $X_N=N\times S^1$ and let $nE$
+denote the oriented connected sum of $n$ copies of $E$, with $0E=S^4$.
+
+\begin{mainthm}\label{thm:main}
+There is an oriented smooth homotopy four-sphere $E$ such that for every
+closed connected oriented smooth three-manifold $N$ the manifolds
+\[
+                         X_N\# nE,\qquad n\geq 0,
+\]
+are homeomorphic to $X_N$ and pairwise nondiffeomorphic, even after
+forgetting orientation.
+\end{mainthm}
+
+The construction changes the smoothing inside a ball. A diffeomorphism can
+move this ball and change the class of the projection to the circle. Our
+geometric result controls the resulting identifications for arbitrary
+homotopy spheres, independently of gauge theory.
+
+\subsection*{Relations under connected sum}
+Write $\diff$ for orientation-preserving diffeomorphism. Let $\Sph$ be the
+commutative monoid of oriented smooth homotopy four-spheres up to $\diff$,
+with addition given by connected sum. Let $G=\Gr(\Sph)$ be its
+Grothendieck group and $[A]$ the image of $A$ in $G$. Then $[A]=[B]$ precisely when $C\# A\diff C\# B$ for some
+$C\in\Sph$. Orientation reversal $A\mapsto\overline A$ induces an
+involution of $G$. We do not assume that $[\overline A]=-[A]$.
+
+For a closed connected oriented smooth four-manifold $X$, put
+\[
+ \Rel(X)=\bigl\{[A]-[B]\in G\ \big|\ A,B\in\Sph,\ X\# A\diff X\# B\bigr\}.
+\]
+This is a subgroup. Symmetry gives inverses. To add two relations, apply
+the corresponding diffeomorphisms successively, extending each over the
+other summand after an isotopy matching parametrized coordinate balls
+\cite{Hirsch}.
+
+\begin{mainthm}\label{thm:relations}
+For each closed connected oriented smooth three-manifold $N$ there is a
+positive integer $r_N$ such that
+\[
+                             r_N\,\Rel(X_N)=0 .
+\]
+If $N$ embeds smoothly in $S^4$, one may take $r_N=1$.
+\end{mainthm}
+
+In other words, $X_N\# A\diff X_N\# B$ implies $C\# r_N A\diff C\# r_N B$
+for some homotopy sphere $C$. Here $C$ may vary with the comparison, but
+$r_N$ depends only on $N$. In particular, for fixed $N$ any additive
+invariant of homotopy spheres with values in a torsion-free abelian group
+descends to oriented diffeomorphism classes of $X_N\# A$.
+
+Following Tang \cite{Tang}, identify $A$ and $B$ whenever $X\# A\diff X\#
+B$. This is a monoid congruence by the same isotopy argument. Write
+$\Sph_X$ for the quotient. Then $\Rel(X)=\ker(G\to\Gr(\Sph_X))$. Indeed,
+equality in the group completion of $\Sph_X$ means equality in $\Sph_X$
+after adding a common summand, which leaves $[A]-[B]$ unchanged.
+
+\subsection*{Detecting the multiplicity}
+Take $E$ to be the sphere denoted by $X$ in OpenAI's computation of the
+Yamabe invariant \cite{Y}. We recall Tang's construction \cite{Tang} of an
+additive map $\lambda:\Sph\to\Q$ with $\lambda(E)=1$, specifying the two
+inputs from the monopole preprints.
+
+By \cite[Theorem~4.1]{D}, we may choose a rational-valued invariant $\nu$
+on $\Sph$ whose value on $C\# sA\# tB$ is polynomial in the nonnegative
+integers $s,t$ for every $A,B,C\in\Sph$. Positive scalar curvature gives
+$\nu(S^4)=0$ by \cite[Corollary~4.2]{D}. The monopole data on $E$ in
+\cite[Theorem~10.3]{Y} satisfy the clean endpoint conditions of
+\cite[Theorem~4.1(1)]{D} and have degree $\pm1$ modulo three. Thus
+$\nu(E)\ne0$. We use the same notation for a function of multiplicities
+and its unique polynomial extension. Since $p(t)=\nu(tE)$ is nonconstant,
+we can choose an integer $j\geq0$ with $p'(j)\ne0$. Put
+\[
+  \lambda(A)=\frac{1}{p'(j)}
+      \left.\frac{d}{dt}\nu(jE\#tA)\right|_{t=0}.
+\]
+Taking $A=E$ gives $\lambda(E)=1$. For $P(s,t)=\nu(jE\#sA\#tB)$, the
+derivative of $P(t,t)$ at zero is the sum of the two partial derivatives
+at the origin. This proves additivity. In particular $[E]$ has infinite
+order in $G$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Theorem~\ref{thm:relations}]
+Following Tang's analysis of orientation reversal \cite{Tang}, consider
+the two additive functions $A\mapsto\lambda(A)\pm\lambda(\overline A)$. At
+least one is nonzero on $E$. Normalize it to obtain $\ell$ with
+\[
+               \ell(E)=1,\qquad \ell(\overline A)=\epsilon\ell(A)
+               \quad\text{for a fixed }\epsilon\in\{1,-1\}.
+\]
+By Theorem~\ref{thm:relations}, $\ell(A)$ depends only on the oriented
+diffeomorphism type of $X_N\# A$. Reflection of the circle identifies
+$\overline{X_N\# A}$ with $X_N\#\overline A$ by an oriented
+diffeomorphism. Consequently $|\ell(A)|$ is an invariant of the unoriented
+diffeomorphism type, and its value on $X_N\# nE$ is $n$.
+
+Freedman's theorem \cite{Freedman} identifies every homotopy four-sphere
+topologically with $S^4$. The complement of an open coordinate ball is
+therefore a topological ball by Brown's generalized Schoenflies theorem
+\cite{Brown}. Any prescribed boundary parametrization extends by coning.
+Replacing the punctured spheres by balls gives the asserted
+homeomorphisms.
+\end{proof}
+
+The same argument works for any sphere whose class has infinite order in
+$G$, since a linear functional on $G\otimes\Q$ can be chosen to take value
+one on its image. With orientations retained, $\ell(C\# nE)=\ell(C)+n$
+also distinguishes the entire family after adding any fixed $C\in\Sph$.
+
+\begin{cor}\label{cor:tori}
+Let $Y_n=\T^4\# nE$. For $m,n\geq 0$ and $d\geq 1$, a smooth $d$-sheeted
+covering $Y_n\to Y_m$ exists if and only if $n=dm$.
+\end{cor}
+
+\begin{proof}
+Inserting punctured homotopy spheres leaves the fundamental group
+unchanged. A connected $d$-sheeted cover of $Y_m$ therefore comes from an
+index-$d$ sublattice $\Lambda\subset\Z^4$. Each summing ball lifts to $d$
+balls in $\R^4/\Lambda$, and each carries one copy of the corresponding
+punctured sphere. An oriented basis of $\Lambda$ identifies the total
+space with $Y_{dm}$. Sublattices of every positive index exist, and
+Theorem~\ref{thm:main} distinguishes the total spaces for different
+multiplicities.
+\end{proof}
+
+A smooth covering here is a covering map that is a local diffeomorphism.
+Thus every smooth self-cover of $Y_n$ for $n>0$ has one sheet. Two
+connected finite covers of $Y_1$ have diffeomorphic total spaces exactly
+when their degrees agree.
+
+\subsection*{Related work}
+OpenAI \cite[Theorem~1.1]{M} distinguished the powers of $E$ on $S^4$ even
+after forgetting orientation. Sawin \cite{Sawin} observed that polynomial
+continuation extends the monopole degree to the group completion. Tang
+\cite{Tang} extracted an additive invariant and distinguished the powers
+of $E$ after adding a common homotopy sphere, both on $S^4$ and on spins
+of the lens spaces $L(n,1)$ for odd $n$.
+
+Akhmedov and Park \cite[Proposition~6]{AP} proved by circle surgery that
+$H_g\# A\diff H_g\# B$ implies $A\diff B$ for $A,B\in\Sph$ and
+$H_g=\#^g(S^1\times S^3)$, $g\geq1$. In particular, the $S^1\times S^3$
+summand can be cancelled before passing to $G$. Assuming the separation
+theorem for a different family of spheres \cite[Theorem~1.3]{M}, they
+obtained infinitely many smoothings of $H_g$ and of $S^1\times L(p,q)$ for
+$p\geq2$ \cite[Corollaries~7 and~8]{AP}.
+
+Under a nonembedding hypothesis on a punctured sphere, Verjovsky
+\cite[Corollary~21 and Proposition~22]{Verjovsky} distinguished a modified
+four-torus and all its connected finite covers from the standard torus.
+Corollary~\ref{cor:tori} compares the covers of $Y_1$ with one another.
+
+\subsection*{Outline of the geometric argument}
+Suppose first that $N$ embeds in a closed oriented four-manifold $Z$. We
+prove that $\Rel(X_N)\subseteq\Rel(Z)$. The higher-dimensional analogue
+for classical inertia groups is due to Ge \cite[Theorem~4.1]{Ge}, using
+Levine's identity $I_1(N)=I_0(N\times S^1)$ \cite{Levine}. In dimension
+four the key is to compare two cuts of a single region in an infinite
+cyclic cover. Section~\ref{sec:compare} gives the comparison and proves
+the inclusion. This already treats the four-torus, since $\T^3$ bounds a
+tubular neighborhood of a standard two-torus in $S^4$.
+
+For general $N$ we embed a connected finite cover $\widehat N$ in a
+manifold $Z$ for which $\Rel(Z)$ has bounded exponent. In
+Section~\ref{sec:bundles} we build $Z$ from products $M_i\times S^1$,
+where each $M_i$ is a surface bundle over the circle. We join these
+products along sections over the common base. A second application of the
+comparison, now with caps on both ends, produces a relation on a homotopy
+sphere. Section~\ref{sec:graph} constructs the embeddings needed for graph
+manifolds. Section~\ref{sec:finish} combines them with virtual fibering
+and passes back to $N$.
+
+\section{Two cuts of a cyclic cover}\label{sec:compare}
+
+Throughout, $N$ and $X$ are closed connected oriented smooth manifolds of
+dimensions three and four, respectively. We form oriented connected sums
+in interior coordinate balls and use product collars for gluing. Inserting
+homotopy spheres preserves the fundamental group, with the identification
+well defined up to inner automorphism. We use the same notation for a
+class in $H^1(-;\Z)$ and the corresponding homomorphism to $\Z$.
+
+\subsection*{The comparison}
+For an orientation-preserving diffeomorphism $\phi$ of a closed connected
+oriented three-manifold $P$, put
+\[
+      Z_\phi=(P\times\R)/\langle T_\phi\rangle,\qquad
+      T_\phi(x,s)=(\phi(x),s+1).
+\]
+Let $e_\phi$ be the class of the projection to $S^1=\R/\Z$, and use
+analogous notation for $\psi:Q\to Q$. We parametrize each level in the
+cover by its fiber coordinate. Vertical translation preserves this
+coordinate, whereas $T_\phi$ acts on it by $\phi$.
+
+\begin{lemma}[Comparison of two cuts]\label{lem:compare}
+Suppose that $f:Z_\psi\# A\longrightarrow Z_\phi\# B$ is an
+orientation-preserving diffeomorphism with $f^*e_\phi=e_\psi$. Place both
+summing balls off the zero fibers and lift $f$ to a map $F$ of the
+corresponding cyclic covers. In the target cover let $P_j$ be the level at
+height $j\in\Z$ and let $Q_j$ be the image under $F$ of the source level
+at height $j$. For any $k\geq1$ one can choose $F$ so that
+$P_0,P_k,Q_0,Q_k$ occur in this order. The region $H$ from $P_0$ to $Q_0$
+is an $h$-cobordism, and there is an orientation-preserving diffeomorphism
+\begin{equation}\label{eq:comparison}
+       H\# kA\longrightarrow H\# kB
+       \qquad\text{restricting to }\ \phi^{-k}\ \text{on }P_0
+                         \ \text{and }\ \psi^{-k}\ \text{on }Q_0 .
+\end{equation}
+It is a product on boundary collars.
+\end{lemma}
+
+\begin{proof}
+Between consecutive integer levels the source cover contains one copy of
+$A$ and the target one copy of $B$, inserted by connected sum. The lift
+satisfies $FT_\psi=T_\phi F$. Thus $F$ preserves the two ends, as is seen
+by translating the image of a compact fundamental domain. After composing
+$F$ with a sufficiently large positive deck translation, $Q_0$ lies above
+$P_k$, giving the stated order.
+
+For either system of levels the cover is topologically a product. Indeed,
+the punctured spheres are topological balls relative to their boundaries
+\cite{Freedman,Brown}, and the replacements are locally finite. The
+inclusions of $P_0$ and $Q_0$ into the full cover are therefore homotopy
+equivalences. The cover deformation retracts onto $H$ by collapsing the
+lower half-cylinder bounded by $P_0$ and the upper one bounded by $Q_0$.
+It follows that $H$ is an $h$-cobordism.
+
+Consider now the region from $P_0$ to $Q_k$. Cutting at $Q_0$ adds a
+source collar to $H$, while cutting at $P_k$ adds a target collar to
+$T_\phi^kH$. The two decompositions are shown with $I=[0,k]$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  span/.style={draw=ink,decorate,decoration={brace,amplitude=4pt}}]
+  \draw[thin] (0,0) -- (10.6,0);
+  \foreach \x/\p in {0/P_0,3.6/P_k,7/Q_0,10.6/Q_k}
+    \node[fill=white,inner xsep=4pt,inner ysep=1pt] at (\x,0) {$\p$};
+  \draw[span] (0,.23) -- (6.96,.23)
+    node[midway,above=5pt] {$H$};
+  \draw[span] (7.04,.23) -- (10.6,.23)
+    node[midway,above=5pt] {$(Q\times I)\# kA$};
+  \draw[span] (3.56,-.23) -- (0,-.23)
+    node[midway,below=5pt] {$(P\times I)\# kB$};
+  \draw[span] (10.6,-.23) -- (3.64,-.23)
+    node[midway,below=5pt] {$T_\phi^kH$};
+\end{tikzpicture}
+\end{center}
+Absorb each product collar into the adjacent cobordism, carrying its
+summing balls into the interior. The identity of the region then induces
+an orientation-preserving diffeomorphism from $H\# kA$ to $T_\phi^kH\# kB$
+that preserves both boundary parametrizations. Indeed, the collar changes
+identify $Q_0$ with $Q_k$ and $P_0$ with $P_k$ at constant fiber
+coordinate. They may be taken to be translations near the ends. Applying
+$T_\phi^{-k}$ now gives \eqref{eq:comparison}. On the $Q$ end the formula
+follows from $T_\phi^{-k}F=FT_\psi^{-k}$.
+\end{proof}
+
+\subsection*{Transfer across a hypersurface}
+For a product, the target boundary map in \eqref{eq:comparison} is the
+identity. The following proof arranges for the source boundary map to be
+the identity as well, even if the original diffeomorphism changes the
+circle class.
+
+\begin{prop}[Hypersurface transfer]\label{prop:transfer}
+If $N$ is smoothly embedded in a closed connected oriented four-manifold
+$Z$, then
+\[
+                          \Rel(X_N)\subseteq\Rel(Z).
+\]
+The embedding need not separate $Z$.
+\end{prop}
+
+\begin{proof}
+Let $f:X_N\# A\to X_N\# B$ be an orientation-preserving diffeomorphism.
+Let $e\in H^1(X_N;\Z)$ be the class of the circle projection and $t\in
+H_1(X_N;\Z)$ the class of a circle factor. For $\beta\in H^1(N;\Z)$,
+pulled back to $X_N$, put
+\[
+                      a_\beta=\langle e+\beta,f_*t\rangle .
+\]
+We will show that $a_\beta([A]-[B])\in\Rel(Z)$ for every $\beta$. The
+coefficients $a_\beta$ generate $\Z$. Indeed, their differences include
+all evaluations of the classes from $N$ on $f_*t$, and $a_0$ is the
+evaluation of $e$. Together these generate the unit ideal because $f_*t$
+is primitive modulo torsion.
+
+Fix $\beta$ with $a=a_\beta\ne0$. Represent $\beta$ by a smooth map
+$h:N\to S^1$. The shear $(x,s)\mapsto(x,s+h(x))$ pulls $e$ back to
+$e+\beta$. After isotopy it extends over the target summand. Postcomposing
+$f$ with this shear gives a map whose pullback of $e$ is $ae+\gamma$ for
+some $\gamma\in H^1(N;\Z)$. Represent $\gamma$ by $g:N\to S^1$. On the
+source product the map
+\[
+                         v(x,s)=as+g(x)
+\]
+is a submersion. Put $Q=v^{-1}(0)$. The pullback of $\R\to S^1$ along $v$
+is $Q\times\R$, with covering projection and deck generator
+\[
+ ((x,s),y)\longmapsto (x,s+y/a),\qquad
+ ((x,s),y)\longmapsto ((x,s-1/a),y+1).
+\]
+Since $ae+\gamma$ is the pullback of a primitive class by a
+diffeomorphism, it is primitive. Thus the cover and $Q$ are connected.
+Orient $Q$ by this product description. The fiber map
+$\psi(x,s)=(x,s-1/a)$ satisfies $\psi^{|a|}=\id$.
+
+Apply Lemma~\ref{lem:compare} with $P=N$, $\phi=\id$ and $k=|a|$. The
+comparison is the identity near both ends of $H$. Choose an integer $L$ so
+large that $H$ lies between $P_0$ and $P_L$. This whole region is
+$(N\times[0,L])\# LB$. Insert it in place of a bicollar of $N$ in $Z$,
+choosing the normal direction to respect orientations. Extending the
+comparison by the identity gives
+\[
+                   Z\# LB\# kA\diff Z\# LB\# kB .
+\]
+The difference in $G$ is $|a_\beta|([A]-[B])$. Since $\Rel(Z)$ is a
+subgroup and the $a_\beta$ generate $\Z$, the result follows.
+\end{proof}
+
+Since $\Rel(S^4)=0$, this proves the last assertion of
+Theorem~\ref{thm:relations}. In particular, the four-torus case requires
+no further geometric input.
+
+\subsection*{Transfer to a finite cover}
+For $h\geq1$ set $b(h)=\operatorname{lcm}(1,\ldots,h)$. Every permutation
+of $h$ objects has order dividing $b(h)$.
+
+\begin{lemma}\label{lem:power}
+Let $f:X\# A\to X\# B$ be an orientation-preserving diffeomorphism
+inducing $u\in\operatorname{Out}(\pi_1X)$. For each $a\geq1$ there is an
+orientation-preserving diffeomorphism $f_a:X\# aA\to X\# aB$ inducing
+$u^a$.
+\end{lemma}
+
+\begin{proof}
+Replace the $a$ copies of $A$ one at a time by $B$. Each step extends $f$
+by the identity over the other summands after an isotopy matching the
+attaching balls, and hence induces $u$.
+\end{proof}
+
+\begin{cor}\label{cor:finite}
+Let $\widehat X\to X$ be a connected $d$-sheeted cover, with the lifted
+orientation. If $h$ is the number of conjugacy classes of index-$d$
+subgroups of $\pi_1X$, then
+\[
+                       d\,b(h)\,\Rel(X)\subseteq\Rel(\widehat X).
+\]
+\end{cor}
+
+\begin{proof}
+The number $h$ is finite since $\pi_1X$ is finitely generated. For $f$ and
+$u$ as in Lemma~\ref{lem:power}, $u^{b(h)}$ fixes the conjugacy class
+defining the cover. Thus $f_{b(h)}$ lifts. Since each summing ball has $d$
+lifts, we obtain $\widehat X\# d\,b(h)A\diff\widehat X\# d\,b(h)B$.
+\end{proof}
+
+\section{Mapping tori with bounded relations}\label{sec:bundles}
+
+We next construct four-manifolds $Z$ for which the two boundary maps in
+Lemma~\ref{lem:compare} extend over suitable caps. We first describe the
+caps for one surface, then join several such examples. The capping
+argument requires control of the circle class and of certain meridians.
+The splitting of $\pi_1Z$ will supply this control.
+
+\subsection*{A surface in the four-sphere}
+Embed a closed oriented surface $F$ of positive genus as a standard
+Heegaard surface in the equator $S^3\subset S^4$. Give its normal bundle
+the framing with first vector pointing out of the equator. Write
+\[
+ U_F=F\times D^2,\qquad W_F=\partial U_F=F\times S^1,\qquad
+ V_F=S^4\setminus\operatorname{int}U_F .
+\]
+The meridian $\mu$ is the last circle of $W_F$. The boundary inclusions
+induce the projections of $\pi_1F\times\Z$ onto $\pi_1U_F=\pi_1F$ and
+$\pi_1V_F=\Z\langle\mu\rangle$, respectively. For the exterior, cover
+$S^4\setminus F$ by the two open hemispheres enlarged by collars across
+$S^3\setminus F$. The sets are contractible and their intersection has two
+path components. Van Kampen with a base point in each component gives a
+single free generator, represented by a meridian. The constant push-off in
+the first normal direction lies in a contractible hemisphere.
+
+\begin{lemma}\label{lem:extension}
+For each orientation-preserving diffeomorphism $\varphi$ of $F$, some
+positive power of $\varphi\times\id_{S^1}$ extends over both $U_F$ and
+$V_F$ by orientation-preserving diffeomorphisms. The extensions can be
+taken to be product maps on boundary collars.
+\end{lemma}
+
+\begin{proof}
+The extension over $U_F$ is immediate. For the exterior, recall the
+theorem of Montesinos in genus one \cite{Montesinos} and Hirose in all
+genera \cite[Theorems~1.1 and~1.2]{Hirose}. A mapping class preserving the
+Rokhlin quadratic form of the standard embedding extends over the pair
+$(S^4,F)$. The set of quadratic refinements on $H_1(F;\mathbb F_2)$ is
+finite, so some $\varphi^k$ preserves this form. Isotopy extension
+realizes the chosen representative on $F$.
+
+We give the framing argument of Niu \cite[Lemma~8.1]{Niu}. By uniqueness
+of tubular neighborhoods and reduction of oriented normal linear maps to
+rotations, the ambient extension can be put in the form
+\[
+                         (p,z)\longmapsto(\varphi^k(p),r(p)z)
+\]
+near $F$, with $r:F\to S^1$. Each loop on the constant push-off represents
+zero in $H_1(V_F;\Z)$. Its image represents the winding number of $r$
+along the loop times the meridian. All these winding numbers must
+therefore vanish. A null-homotopy of $r$, cut off in the radial direction,
+makes the extension a product on a smaller tube and its collar.
+Identifying the two tube radii gives the claim.
+\end{proof}
+
+\subsection*{Joining along sections}
+For $1\leq i\leq q$, let $M_i$ be the mapping torus of an
+orientation-preserving diffeomorphism $\varphi_i$ of a closed connected
+oriented surface $F_i$ of positive genus. Put
+\[
+      Z_i=M_i\times S^1,\qquad W_i=F_i\times S^1,\qquad
+      \phi_i=\varphi_i\times\id_{S^1}.
+\]
+Thus $Z_i$ fibers over the base circle of $M_i$ with fiber $W_i$. We write
+$\mu_i$ for the other circle, the meridian in $W_i$. By isotopy we may
+assume that $\varphi_i$ fixes a disk pointwise. Indeed, one can first fix
+a point and an oriented frame there and then straighten the map on a small
+disk.
+
+For $q>1$ choose a small closed three-ball $B_i$ inside the fixed product
+region of $W_i$. It sweeps out a tube $S^1\times B_i$ about a section of
+$Z_i$. Let $D$ be a three-sphere with the interiors of $q$ disjoint balls
+removed. Delete the interiors of the tubes and attach $S^1\times D$ along
+the resulting boundaries. Use the identity in the base direction and a
+fixed reflection on each boundary two-sphere. For $q=1$ simply put
+$Z=Z_1$. In either case the result $Z$ is the mapping torus of a map
+$\phi$ on
+\[
+                              W=\mathop{\#}_{i=1}^q W_i .
+\]
+It agrees with $\phi_i$ on the punctured $W_i$ and is the identity on the
+joining region.
+
+Write $\Gamma=\pi_1Z$, $\Gamma_i=\pi_1Z_i$, and $e=e_\phi$. Choose base
+paths through the fixed parts of the fibers. The base circles there give a
+common element $t$ with $e(t)=1$. Removing the section cores, which have
+codimension three, does not change fundamental groups. Van Kampen gives
+\begin{equation}\label{eq:groups}
+   \Gamma=\Gamma_1*_{\langle t\rangle}\cdots
+             *_{\langle t\rangle}\Gamma_q,\qquad
+   \ker e=\pi_1W=\pi_1W_1*\cdots *\pi_1W_q .
+\end{equation}
+For $q>1$ the first splitting is a tree of groups with central vertex
+group $\langle t\rangle$, outer vertex groups $\Gamma_i$, and every edge
+group equal to $\langle t\rangle$. Choose each $\mu_i$ and its base path
+in the fixed region away from the removed balls. In particular $t$
+commutes with every $\mu_i$.
+
+Embed $W$ in $S^4$ by taking the connected sum of the pairs $(S^4,W_i)$ at
+the chosen balls, using an equatorial $S^3$ in a central $S^4$ for the
+joining region. In local coordinates the reflection used on a gluing
+sphere extends by fixing the transverse coordinate, so like sides match.
+The complementary closures $U,V$ are boundary connected sums of the
+$U_{F_i},V_{F_i}$, respectively. Consequently
+\[
+ \pi_1U=\mathop{*}_{i=1}^q\pi_1F_i,\qquad
+ \pi_1V=\mathop{*}_{i=1}^q\Z\langle\mu_i\rangle .
+\]
+Both boundary maps on fundamental groups are onto, and each $\mu_i$ is
+trivial in $\pi_1U$. Fix a common multiple $k>0$ of the extension powers
+in Lemma~\ref{lem:extension}. The extensions of the $\phi_i^k$ are the
+identity on collars of the joining balls, so $\phi^k$ extends over both
+$U$ and $V$.
+
+\begin{lemma}[Capping]\label{lem:cap}
+Suppose an orientation-preserving diffeomorphism $f:Z\# A\to Z\# B$
+preserves $e$ and the conjugacy class of each $\mu_i$ in $\Gamma$. Then
+$k([A]-[B])=0$ in $G$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:compare} with both fiber maps equal to $\phi$. Use
+the given parametrizations to cap the target end $P_0$ of $H$ by $V$ and
+the source end $Q_0$ by $U$, orienting the caps compatibly. Write $C=V\cup
+H\cup U$. Since the boundary inclusions of $H$ are homotopy equivalences,
+$\chi(H)=\chi(W)=0$ and
+\[
+             \chi(C)=\chi(V)+\chi(U)=2,\qquad
+             \pi_1(V\cup H)\cong\pi_1V .
+\]
+
+Let $i_P,i_Q$ denote the boundary inclusions of $H$, using the
+parametrizations by $W$. The isomorphism $\alpha=(i_P)_*^{-1}(i_Q)_*$ of
+$\pi_1W$ is well defined up to inner automorphism. Projecting $H$ from the
+target cyclic cover to $Z\# B$ shows that $\alpha(\mu_i)$ is conjugate in
+$\Gamma$ to $f_*(\mu_i)$, hence to $\mu_i$. This conjugacy holds already
+in $\pi_1W=\ker e$. Indeed, any conjugator is $ht^j$ with $h\in\ker e$,
+and $t$ centralizes $\mu_i$.
+
+Since $\pi_1Q_0\to\pi_1U$ is onto, van Kampen identifies $\pi_1C$ with a
+quotient of $\pi_1V$. In this quotient every $\alpha(\mu_i)$ is trivial
+because the source meridians bound disks in $U$. We have therefore killed
+a conjugate of each free generator of $\pi_1V$, so $\pi_1C=1$.
+
+Poincar\'e duality now gives the integral homology of $S^4$, and the
+Hurewicz and Whitehead theorems imply that $C$ is a homotopy sphere. Both
+boundary maps in \eqref{eq:comparison} are $\phi^{-k}$. Their extensions
+over the caps give $C\# kA\diff C\# kB$, as required.
+\end{proof}
+
+\subsection*{Recognizing the summands}
+To apply Lemma~\ref{lem:cap}, we first recover the vertex groups from
+$\Gamma$. Each $Z_i$ is aspherical, since its universal cover is the
+product of the universal cover of $F_i$ with $\R^2$.
+
+\begin{lemma}\label{lem:tree}
+Every automorphism of $\Gamma$ permutes the conjugacy classes of the
+$\Gamma_i$. If $q>1$ and $v$ preserves each of these classes, write
+\[
+   v|_{\Gamma_i}=\Ad(a_i)\circ v_i,\qquad
+   a_i\in\Gamma,\quad v_i\in\Aut(\Gamma_i).
+\]
+Then $v_i(t)$ is conjugate in $\Gamma_i$ to $t$ or $t^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $q>1$ and let $\mathcal T$ be the Bass--Serre tree of
+\eqref{eq:groups} \cite{Serre}. Let $P=u(\Gamma_i)$ for an automorphism
+$u$ of $\Gamma$. We claim that $P$ fixes a vertex of $\mathcal T$. Orient
+the edges from the central vertex type to the outer types. The module
+$D_1$ of finite integral edge chains is the direct sum of the permutation
+modules $\Z[P/P_a]$ over representatives $a$ of the $P$-orbits of edges,
+where $P_a$ is the edge stabilizer in $P$. By Poincar\'e duality with
+local coefficients on $Z_i$ and the homological Shapiro lemma
+\cite{BrownGroups},
+\[
+   H^1(P;D_1)\cong H_3(P;D_1)
+             \cong\bigoplus_{[a]}H_3(P_a;\Z)=0,
+\]
+since each $P_a$ is cyclic or trivial. For a vertex $x$, the signed edge
+chain of the path from $x$ to $gx$ defines a $1$-cocycle in $g\in P$. It
+has the form $gc-c$ for a finite chain $c$. Its $\ell^1$-norm is the
+distance from $x$ to $gx$, bounded by $2\|c\|_1$. A bounded orbit gives a
+fixed vertex, since the action has no inversions.
+
+As $P$ is noncyclic, it lies in an outer vertex stabilizer. Distinct outer
+vertex stabilizers intersect in a subgroup of an edge group. If
+$u(\Gamma_i)$ lies in an outer vertex stabilizer $K$, the same argument
+puts $u^{-1}(K)$ in an outer vertex stabilizer containing $\Gamma_i$,
+necessarily $\Gamma_i$ itself. Thus $u(\Gamma_i)=K$, proving the
+permutation assertion.
+
+Now $v(t)$ fixes all the distinct vertices stabilized by the $v(\Gamma_i)$
+and hence the paths between them. The first edge of such a path at the
+$i$th vertex has stabilizer conjugate in $v(\Gamma_i)$ to $a_i\langle
+t\rangle a_i^{-1}$. Hence $v_i(t)$ is conjugate in $\Gamma_i$ to $t^j$ for
+some $j$. Applying $e\circ v^{-1}$ to $v(t)$ gives $1$, so $j=\pm1$.
+\end{proof}
+
+\begin{prop}\label{prop:auxiliary}
+Suppose every outer automorphism of each $\Gamma_i$ is realized by a
+diffeomorphism of $Z_i$, of either orientation. Then
+\[
+                            2\,b(q)\,k\,\Rel(Z)=0 .
+\]
+\end{prop}
+
+\begin{proof}
+Let $u\in\Aut(\Gamma)$ represent the action of an oriented diffeomorphism
+$f:Z\# A\to Z\# B$. Set $v=u^{b(q)}$. By Lemma~\ref{lem:tree} we can write
+$v|_{\Gamma_i}=\Ad(a_i)\circ v_i$ for each $i$. Choose $h_i:Z_i\to Z_i$
+realizing the outer class of $v_i$. We will glue representatives of the
+squares $h_i^2$ to an orientation-preserving diffeomorphism $g$ of $Z$.
+For $q=1$ we simply take $g=h_1^2$.
+
+When $q>1$, parametrize the section at the center of the $i$th tube by
+$\sigma_i:S^1\to Z_i$. By Lemma~\ref{lem:tree}, the loops $s\mapsto
+h_i(\sigma_i(s))$ and $s\mapsto\sigma_i(\epsilon_i s)$ are freely
+homotopic for some $\epsilon_i=\pm1$. They are isotopic as parametrized
+embeddings. Indeed, in a generic homotopy relative to its ends, the two
+circle parameters and time have total dimension three, less than the
+codimension four of the diagonal in $Z_i\times Z_i$. Hence there are no
+coincidences at equal times. Vanishing of the circle derivative has
+codimension four with only two parameters. Isotopy extension and
+uniqueness of tubular neighborhoods \cite{Hirsch} now allow us to arrange
+\[
+                   h_i(s,z)=(\epsilon_i s,R_i(s)z),
+                   \qquad R_i:S^1\to\mathrm O(3),
+\]
+on a tube about the section. We may shrink the joining tubes, since
+changing their radii only changes the collars.
+
+The square fixes the section pointwise, with normal rotation
+$R_i(\epsilon_i s)R_i(s)$. Write $S_i=R_i$ or $-R_i$, choosing the sign so
+that $S_i$ takes values in $\SO(3)$. The rotation loop is unchanged and
+has class
+\[
+        [s\mapsto S_i(\epsilon_i s)S_i(s)]
+                    =(\epsilon_i+1)[S_i]=0
+           \quad\text{in }\pi_1\SO(3)=\Z/2.
+\]
+A smooth null-homotopy cut off radially makes $h_i^2$ the identity on a
+smaller tube. The adjusted squares glue by the identity on the joining
+region to give $g$.
+
+On $\Gamma_i$, both $v^2$ and $g_*$ agree with $v_i^2$ up to conjugation
+in $\Gamma$. For $v^2$ the conjugator is $v(a_i)a_i$, and for $g_*$ it
+comes from the base path and the choice of representative of the outer
+class. Thus $g_*^{-1}v^2$ acts by conjugation on each $\Gamma_i$. Set
+$a=2b(q)$ and postcompose $f_a$ of Lemma~\ref{lem:power} with $g^{-1}$
+extended over $aB$. The resulting map preserves $e$ since the $\Gamma_i$
+generate $\Gamma$, and it preserves every meridian conjugacy class.
+Lemma~\ref{lem:cap} applied to $aA$ and $aB$ proves the proposition.
+\end{proof}
+
+\subsection*{Realizing automorphisms}
+We verify the realization hypothesis of Proposition~\ref{prop:auxiliary}
+for the bundles used below.
+
+\begin{lemma}\label{lem:realization}
+Let $M$ be an oriented bundle over the circle with closed connected
+oriented surface fiber of positive genus. Every outer automorphism of
+$\pi_1(M\times S^1)$ is realized by a diffeomorphism of $M\times S^1$ in
+each of the following cases.
+\begin{enumerate}
+\item $M$ has a hyperbolic piece, possibly $M$ itself.
+\item $M=F\times S^1$ with $F$ of genus at least two.
+\item $M$ is a torus bundle whose monodromy matrix is the identity
+or has infinite order.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First suppose $\pi=\pi_1M$ has trivial center. The center of $\pi\times\Z$
+is then its last factor, and every automorphism has the form
+\[
+             (x,n)\longmapsto(\alpha(x),\epsilon n+\eta(x)),
+             \qquad \alpha\in\Aut(\pi),\quad \epsilon=\pm1,
+\]
+where $\eta:\pi\to\Z$ is a homomorphism. The bundle $M$ is irreducible and
+Haken, with incompressible fiber. Waldhausen's theorem and
+three-dimensional smoothing theory give a diffeomorphism $h$ inducing the
+outer class of $\alpha$ \cite{Moise,Waldhausen} (see also
+\cite[Theorem~2.2]{AFW}). Represent $\eta$ by a smooth map $a:M\to S^1$.
+The required map is $(x,s)\mapsto(h(x),\epsilon s+a(x))$. This covers
+case~(1). Indeed, $\pi$ is torsion-free, so a nontrivial center would give
+a normal infinite cyclic subgroup, forcing $M$ to be Seifert fibered by
+\cite[Theorem~3.5]{AFW}.
+
+In case~(2) the center is $\Z^2$ and the quotient is $\pi_1F$. The same
+formula works with a matrix in $\mathrm{GL}(2,\Z)$ in place of $\epsilon$
+and a map $F\to\T^2$ in place of $a$. The Dehn--Nielsen--Baer theorem
+\cite[Theorem~8.1]{FM} realizes the quotient automorphism.
+
+In case~(3) take a linear representative $D\in\mathrm{SL}(2,\Z)$ of the
+monodromy. If $D=I$, linear maps of $\T^4$ suffice. Otherwise $D$ has
+infinite order. A central element $(x,j)$ of $\Z^2\rtimes_D\Z$ must
+satisfy $D^j=I$ and $Dx=x$, so the center is trivial unless $D$ has
+eigenvalue one. In the latter case $(D-I)^2=0$. The action $s\mapsto
+I+s(D-I)$ realizes $\Z^2\rtimes_D\Z$ as a uniform lattice in the simply
+connected nilpotent group $\R^2\rtimes\R$. After taking the product with
+$\Z\subset\R$, the left quotient by the lattice is $M\times S^1$.
+Mal'cev's extension theorem \cite{Malcev} extends every lattice
+automorphism to the ambient Lie group, giving the claimed diffeomorphism.
+\end{proof}
+
+\section{Embedding finite covers of graph manifolds}\label{sec:graph}
+
+A surface bundle $M$ embeds as a slice in $M\times S^1$. For the graph
+manifolds below we use a different construction. We realize a plumbing
+inside $F\times\T^2$ by drawing its intersection data on the single
+surface $F$.
+
+\begin{prop}\label{prop:graph}
+Let $P$ be a closed connected oriented irreducible three-manifold with
+nontrivial JSJ decomposition, all of whose pieces are Seifert fibered, and
+suppose that $P$ is not a Sol manifold. Alternatively, let $P$ be an
+oriented circle bundle over a closed oriented surface of genus at least
+two. A connected finite cover of $P$ is the boundary of a compact
+connected codimension-zero submanifold of $F\times\T^2$ for some closed
+oriented surface $F$ of genus at least two. This submanifold misses
+$\{p\}\times\T^2$ for some $p\in F$.
+\end{prop}
+
+We use signed plumbings of oriented disk bundles over closed oriented
+surfaces. A vertex records the genus and Euler number of a bundle. An edge
+records a transverse intersection of two zero sections, with sign given by
+their local intersection number \cite[Section~1]{Neumann}. Multiple edges
+are allowed.
+
+\begin{lemma}\label{lem:weights}
+A connected finite cover of $P$ as in Proposition~\ref{prop:graph} is the
+boundary of a signed plumbing without loop edges whose vertex genera $G_v$
+and Euler numbers $b_v$ satisfy
+\begin{equation}\label{eq:genus}
+             b_v\in2\Z,\qquad G_v\geq\max\{2,1+|b_v|/2\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose first that the JSJ decomposition is nontrivial. We use the
+geometric decomposition, replacing each JSJ torus bounding a twisted
+interval bundle over a Klein bottle by its core Klein bottle
+\cite[Theorem~1.19]{AFW}. The covering lemma of Kapovich and Leeb
+\cite[Lemma~2.1]{KL} applies to this splitting, including the one-sided
+components. See also \cite[Definition~4.2 and Theorem~4.3]{HN}. In a
+connected finite cover all splitting surfaces are tori, the pieces are
+products $R_v\times S^1$ over oriented surfaces of genus $g_v\geq2$, and
+adjacent fiber slopes meet with intersection number $\pm1$. To remove loop
+edges, take two copies of every piece, lift each gluing so that it
+exchanges the two labels, and choose a connected component.
+
+On the $j$th boundary torus at $v$, write $s_{vj}$ for the oriented
+boundary of the product section and $h_v$ for the oriented fiber, using
+the product orientation. Choose the sign of the adjacent fiber so that its
+class is
+\[
+                         s'_{vj}=s_{vj}+a_{vj}h_v .
+\]
+Cap each boundary circle of $R_v$ by a disk, using $s'_{vj}$ as the
+section slope over the disk. The resulting circle bundle has Euler number
+$e_v=\sum_j a_{vj}$. In the disk trivialization the product section winds
+$-a_{vj}$ times along the boundary of $R_v$, whose orientation is opposite
+to that of the disk boundary. In the new bases $(s'_{vj},h_v)$ each gluing
+interchanges the two basis elements up to signs. The signs agree since the
+determinant is $-1$. These are precisely the two signed plumbings of the
+associated disk bundles, interchanging the disk coordinates with or
+without complex conjugation in both. A torus gluing is determined up to
+isotopy by its action on homology. Thus the plumbing has the chosen cover
+as boundary.
+
+We next increase the genera while keeping the new Euler numbers fixed. For
+any $d\geq1$ take a connected $2d$-sheeted cover of each $R_v$ in which
+every boundary component has two lifts of degree $d$. To construct it, let
+$l$ be the number of boundary components and let $c$ be a $2d$-cycle.
+Choose a permutation $b$ with $bcb^{-1}=c^{-1}$. Using
+$[x,y]=xyx^{-1}y^{-1}$ in the surface presentation, send each peripheral
+generator to $c^2$, the first two handle pairs to $(c,1)$ and
+$(c^{-l},b)$, and all remaining generators to the identity. The identity
+$[c^{-l},b]=c^{-2l}$ verifies the surface relation, and $c$ acts
+transitively.
+
+Take the product with the degree-$d$ cover of the fiber. The subgroup on
+every boundary torus is the characteristic subgroup $d\Z^2$, so each
+gluing lifts after pairing the two boundary lifts on either side. The
+resulting $2d^2$-sheeted cover is connected because both the vertex covers
+and the graph are connected. Both torus coordinates have been multiplied
+by $d$, so the integer $a_{vj}$ is unchanged on each of the two lifts.
+Summing over the lifts and using $2-2G_v-2l=2d(2-2g_v-l)$ gives
+\[
+                 b_v=2e_v,\qquad
+                 G_v=1+2d(g_v-1)+(d-1)l .
+\]
+Thus a single sufficiently large $d$ gives \eqref{eq:genus} at every
+vertex.
+
+For a circle bundle over a closed surface of genus $g\geq2$ and Euler
+number $e$, pull back to a connected $2d$-sheeted cover of the base. The
+pullback has Euler number $2de$ and is covered along the fibers with
+degree $d$ by the bundle of Euler number $2e$. Indeed, taking the $d$th
+tensor power of the associated complex line bundle multiplies its Euler
+number by $d$. This gives the same formulas with $l=0$ and a single
+vertex.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:graph}]
+Orient the edges of the plumbing graph of Lemma~\ref{lem:weights}
+arbitrarily. For each vertex $v$ we will use two product tori, one
+for the outgoing edges and one for the incoming edges. Their mutual intersections will determine the Euler number
+at $v$.
+
+On an auxiliary oriented surface $F$ take two families of oriented simple
+closed curves $\{\alpha_v\}$ and $\{\beta_v\}$, each family internally
+disjoint. Prescribe a crossing of $\alpha_v$ with $\beta_w$ for each edge
+$v\to w$, and $j_v=|b_v|/2$ crossings of $\alpha_v$ with $\beta_v$. There
+are no other crossings. Every sign can be chosen independently. To see
+this, take an oriented disk with two directed transverse diameters for
+each crossing. Choose a cyclic order of the crossings on each curve and
+attach oriented bands from each outgoing end to the next incoming end. Use
+an annulus for a curve without crossings. Cap the boundary circles, join
+the components away from the curves, and add handles away from them if
+needed to make the genus at least two.
+
+Take coordinate circles $x,y$ in $\T^2$ meeting once positively and form
+the tori
+\[
+                    A_v=\alpha_v\times x,\qquad
+                    B_v=\beta_v\times y
+                 \quad\text{in }F\times\T^2 .
+\]
+The sign of an intersection of $A_v$ with $B_w$ is the negative of the
+sign on $F$, from interchanging the two middle tangent vectors. Choose the
+crossing signs so that intersections for distinct vertices have the
+prescribed plumbing signs and $A_v\cdot B_v=b_v/2$. Both tori have square
+zero, so
+\[
+                          ([A_v]+[B_v])^2=2\,A_v\cdot B_v=b_v .
+\]
+
+For $j_v>0$, resolve the $j_v$ intersections of $A_v$ and $B_v$ by
+oriented smoothing. The first joins the tori and each subsequent smoothing
+adds one handle, giving a connected surface of genus $1+j_v$. If $j_v=0$,
+join the disjoint tori by a tube to obtain genus two. In either case the
+resulting surface represents $[A_v]+[B_v]$. By \eqref{eq:genus}, adding
+trivial handles in balls gives genus $G_v$.
+
+Choose $p\in F$ off all the curves. The tubing arcs can be chosen by
+general position to miss one another, the other surfaces and
+$\{p\}\times\T^2$. All smoothings and handle additions take place away
+from the crossings for distinct vertices. A sufficiently small closed
+regular neighborhood of the resulting surfaces, with corners rounded, is
+the required plumbing and misses $\{p\}\times\T^2$.
+\end{proof}
+
+\section{From prime summands to the product}\label{sec:finish}
+
+We apply the prime and geometric decompositions \cite[Section~1]{AFW} and
+use the uniqueness of smoothing in dimension three \cite{Moise}. The
+sections used to construct $Z$ allow us to join the embeddings for
+different primes.
+
+\subsection*{Covers of the primes}
+A spherical prime is covered by $S^3$. Both $S^3$ and $S^1\times S^2$
+embed in a four-ball, the latter as the boundary of a tubular neighborhood
+of an embedded circle. For every other prime we choose a connected finite
+cover $P$ and an embedding $P\hookrightarrow M\times S^1$ with $M$ as in
+Lemma~\ref{lem:realization}.
+
+\emph{Hyperbolic and mixed manifolds.}
+For a closed hyperbolic prime use Agol's virtual fibering theorem
+\cite[Theorem~9.2]{Agol}. For a prime with nontrivial JSJ decomposition
+and a hyperbolic piece use Przytycki and Wise \cite[Corollary~1.3]{PW}. In
+either case the fibered cover $M$ still has a hyperbolic piece, so its
+fiber has genus at least two. Take $P=M$ and embed it as a slice of
+$M\times S^1$.
+
+\emph{Graph manifolds and Seifert manifolds.}
+For a nontrivial JSJ decomposition with only Seifert pieces, outside the
+Sol case, Proposition~\ref{prop:graph} gives $P$ embedded in
+$F\times\T^2$. Take $M=F\times S^1$. A Seifert fibered prime has a finite
+cover that is an oriented circle bundle over a closed orientable surface
+\cite[Lemma~8.8]{AFW}. For base genus at least two use the same
+proposition. Over $S^2$ the total space is spherical or $S^1\times S^2$.
+Over $\T^2$ composition with a coordinate projection makes the total space
+a torus bundle over $S^1$.
+
+\emph{Torus bundles.}
+Sol manifolds also have torus bundle covers \cite[Theorem~1.18]{AFW}. For
+any torus bundle encountered here, if its monodromy has finite order in
+$\mathrm{SL}(2,\Z)$, pass to a cyclic cover of the base making the
+monodromy isotopic to the identity. Use the resulting bundle $M$ as $P$
+with the slice embedding.
+
+In the slice case the tube about the joining section may be chosen with
+last coordinate away from the slice. In the plumbing case the whole
+plumbing misses $\{p\}\times\T^2$, so the section and its tube may be
+chosen near this torus. Thus all the embeddings are disjoint from the
+tubes to be removed.
+
+\subsection*{Assembling the cover}
+Present $N$ as a connected sum of primes along a tree. Choose a common
+multiple $D$ of the covering degrees just obtained. At each vertex $v$
+take $D/d_v$ copies of its cover of degree $d_v$ and delete all lifts of
+the summing balls. For each edge there are $D$ boundary spheres on either
+side. Pair them and glue by the lifts of the original summing map. This
+constructs a possibly disconnected covering of $N$. Choose a connected
+component $\widehat N$ and write $d$ for its degree over $N$.
+
+Gluing first along a spanning tree of the graph of this component gives
+the connected sum of its vertex manifolds. Each remaining edge adds an
+$S^1\times S^2$ summand. For each occurrence of a summand assigned an
+embedding in $M_i\times S^1$, take one such $Z_i$ and join them as in
+Section~\ref{sec:bundles}. If there are no such summands, set $Z=S^4$.
+
+\begin{lemma}\label{lem:assemble}
+There is a smooth embedding $\widehat N\hookrightarrow Z$.
+\end{lemma}
+
+\begin{proof}
+In each $Z_i$ choose the component of the complement of the embedded
+summand containing the chosen section. For a slice this is its connected
+complement. For a plumbing take the exterior of the plumbed neighborhood,
+which is connected because the boundary is connected. For $q>1$ removing a
+section tube leaves this region connected, since its core has codimension
+three. The central piece $S^1\times D$ then joins all these regions. For
+$q=1$ keep the chosen component, and for $Z=S^4$ use the whole sphere.
+Place the $S^3$ and $S^1\times S^2$ summands in separate balls there,
+using the exterior side of each.
+
+We can arrange that the orientations induced on all summands from the
+chosen sides agree with those in $\widehat N$. A slice can be approached
+from either side. For a plumbing, reflection of the last circle of $Z_i$
+reverses the ambient orientation and carries the exterior to the exterior
+of the reflected plumbing. If necessary, reflect the embedding before
+choosing the joining tube. Embeddings in balls can likewise be reflected.
+Finally, join the hypersurfaces along a tree by thin tubes about pairwise
+disjoint arcs in the common region, with endpoints on the chosen sides.
+This realizes their oriented connected sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relations}]
+By Lemma~\ref{lem:realization} and Proposition~\ref{prop:auxiliary},
+$c\,\Rel(Z)=0$ with $c=2b(q)k$ when there are $q\geq1$ summands $Z_i$. For
+$Z=S^4$ take $c=1$. Apply Corollary~\ref{cor:finite} to $X_{\widehat N}\to
+X_N$, where $h$ counts conjugacy classes of index-$d$ subgroups of
+$\pi_1X_N$. Lemma~\ref{lem:assemble} and Proposition~\ref{prop:transfer}
+give
+\[
+       d\,b(h)\,\Rel(X_N)
+            \ \subseteq\ \Rel(X_{\widehat N})
+            \ \subseteq\ \Rel(Z).
+\]
+Thus $r_N=d\,b(h)c$ annihilates $\Rel(X_N)$. The cover, the embedding and
+the extension power $k$ were all chosen independently of the homotopy
+spheres and the diffeomorphism.
+\end{proof}
+
+\section*{AI disclosure}
+The author selected the problem. AI developed the proof and wrote the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Agol}
+I.~Agol, \href{https://arxiv.org/abs/1204.2810}{\emph{The virtual Haken conjecture}},
+with an appendix by I.~Agol, D.~Groves and J.~Manning,
+Doc. Math. \textbf{18} (2013), 1045--1087.
+
+\bibitem{AP}
+A.~Akhmedov and B.~D.~Park, \emph{Homotopy four-spheres, projective
+planes, and circle surgery}, \arxiv{2612.08655v3} (2026).
+
+\bibitem{AFW}
+M.~Aschenbrenner, S.~Friedl and H.~Wilton,
+\emph{3-manifold groups}, \arxiv{1205.0202v3} (2013).
+
+\bibitem{K3}
+R.~\.Inan\c{c} Baykur, R.~C.~Kirby and D.~Ruberman (eds.),
+\href{https://doi.org/10.1090/surv/295}{\emph{K3: A New Problem List in
+Low-Dimensional Topology}}, Mathematical Surveys and Monographs,
+vol.~295, American Mathematical Society, Providence, RI, 2026.
+
+\bibitem{BrownGroups}
+K.~S.~Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics,
+vol.~87, Springer, New York, 1982.
+
+\bibitem{Brown}
+M.~Brown, \emph{A proof of the generalized Schoenflies theorem},
+Bull. Amer. Math. Soc. \textbf{66} (1960), 74--76.
+
+\bibitem{FM}
+B.~Farb and D.~Margalit, \emph{A Primer on Mapping Class Groups},
+Princeton Mathematical Series, vol.~49, Princeton University Press,
+Princeton, NJ, 2012.
+
+\bibitem{Freedman}
+M.~H.~Freedman, \href{https://doi.org/10.4310/jdg/1214437136}{\emph{The
+topology of four-dimensional manifolds}}, J. Differential Geom.
+\textbf{17} (1982), 357--453.
+
+\bibitem{Ge}
+J.~Ge, \href{https://doi.org/10.1016/j.aim.2016.08.001}{\emph{Isoparametric
+foliations, diffeomorphism groups and exotic smooth structures}},
+Adv. Math. \textbf{302} (2016), 851--868.
+
+\bibitem{Hirose}
+S.~Hirose, \href{https://doi.org/10.2140/agt.2002.2.791}{\emph{On
+diffeomorphisms over surfaces trivially embedded in the 4-sphere}},
+Algebr. Geom. Topol. \textbf{2} (2002), 791--824.
+
+\bibitem{Hirsch}
+M.~W.~Hirsch, \emph{Differential Topology}, Graduate Texts in
+Mathematics, vol.~33, Springer, New York, 1976.
+
+\bibitem{HN}
+G.~C.~Hruska and H.~T.~Nguyen,
+\href{https://doi.org/10.2140/agt.2019.19.363}{\emph{Distortion of
+surfaces in graph manifolds}}, Algebr. Geom. Topol. \textbf{19} (2019),
+363--395.
+
+\bibitem{KL}
+M.~Kapovich and B.~Leeb,
+\href{https://doi.org/10.1007/s000390050076}{\emph{3-manifold groups and nonpositive
+curvature}}, Geom. Funct. Anal. \textbf{8} (1998), 841--852.
+
+\bibitem{Levine}
+J.~Levine, \emph{Inertia groups of manifolds and diffeomorphisms of
+spheres}, Amer. J. Math. \textbf{92} (1970), 243--258.
+
+\bibitem{Malcev}
+A.~I.~Mal'cev, \emph{On a class of homogeneous spaces},
+Izv. Akad. Nauk SSSR Ser. Mat. \textbf{13} (1949), 9--32 (Russian).
+
+\bibitem{Moise}
+E.~E.~Moise, \emph{Geometric Topology in Dimensions 2 and 3},
+Graduate Texts in Mathematics, vol.~47, Springer, New York, 1977.
+
+\bibitem{Montesinos}
+J.~M.~Montesinos, \href{https://doi.org/10.1093/qmath/34.2.171}{\emph{On twins in the four-sphere I}},
+Quart. J. Math. Oxford Ser.~(2) \textbf{34} (1983), 171--199.
+
+\bibitem{Neumann}
+W.~D.~Neumann, \href{https://doi.org/10.1090/S0002-9947-1981-0632532-8}{\emph{A calculus for plumbing applied to the topology of
+complex surface singularities and degenerating complex curves}},
+Trans. Amer. Math. Soc. \textbf{268} (1981), 299--344.
+
+\bibitem{Niu}
+W.~Niu, \emph{Extendable mapping classes of knotted surfaces obtained
+by rim surgery in $S^4$}, \arxiv{2605.31383v3} (2026).
+
+\bibitem{D}
+OpenAI, \href{\oaurl/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf}{\emph{Polynomial monopole degrees and infinitely many exotic
+four-spheres}}, preprint, December~4, 2026.
+
+\bibitem{Y}
+OpenAI, \href{\oaurl/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf}{\emph{The exact Yamabe invariant of an exotic four-sphere}},
+preprint, December~4, 2026.
+
+\bibitem{M}
+OpenAI, \href{\oaurl/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf}{\emph{The connected-sum monoid of smooth homotopy four-spheres}},
+preprint, December~4, 2026.
+
+\bibitem{PW}
+P.~Przytycki and D.~T.~Wise,
+\href{https://doi.org/10.1090/jams/886}{\emph{Mixed 3-manifolds are virtually special}},
+J. Amer. Math. Soc. \textbf{31} (2018), 319--347.
+
+\bibitem{Sawin}
+W.~Sawin, \href{https://mathoverflow.net/questions/518482/assuming-an-exotic-s4-exists-what-is-the-monoid-of-smooth-s4s-under-con/518519}{Answer to Question~518482}
+on the connected-sum monoid of smooth four-spheres, MathOverflow, December~7, 2026.
+
+\bibitem{Serre}
+J.-P.~Serre, \emph{Trees}, translated by J.~Stillwell, Springer,
+Berlin, 1980.
+
+\bibitem{Tang}
+J.~Tang, \href{https://github.com/jtang25/family381-stable-powers/blob/1cc6731211acb3c79a414ee3ba3f420a16c87791/note/stable-powers.pdf}{\emph{Stable powers of a smooth homotopy four-sphere}},
+preprint, December 2026.
+
+\bibitem{Verjovsky}
+A.~Verjovsky, \emph{Conditional consequences of the proposed exotic
+four-spheres for four-manifolds and solenoids}, \arxiv{2612.09805v1} (2026).
+
+\bibitem{Waldhausen}
+F.~Waldhausen, \href{https://doi.org/10.2307/1970594}{\emph{On irreducible 3-manifolds which are sufficiently
+large}}, Ann. of Math. (2) \textbf{87} (1968), 56--88.
+
+\end{thebibliography}
+
+\end{document}
